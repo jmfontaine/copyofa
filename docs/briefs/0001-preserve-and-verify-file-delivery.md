@@ -65,10 +65,12 @@ delivery) and [S6](../product-map.md#s6-check-an-archive-later) (check it later)
 - **Destination.** `--to` names a directory that must not exist yet, whose parent must
   exist. The destination must not lie inside any source. The Evidence Set appears
   there only once it is accepted.
+
 - **Payload layout.** Each source goes under `data/` by its base name, as `cp -R` would
   place it: `~/Downloads/Album` becomes `data/Album/…`, a file `notes.txt` becomes
   `data/notes.txt`. Sources that do not exist, share a base name, are the same path, or
   lie inside one another are refused.
+
 - **Selection.** Every regular file under a selected directory is preserved, hidden
   files included, except:
   - files and directories matching an `--exclude <pattern>`, against their name or
@@ -79,27 +81,35 @@ delivery) and [S6](../product-map.md#s6-check-an-archive-later) (check it later)
   - empty directories, which BagIt cannot represent.
 
   Each of these is recorded as an exclusion with its reason.
+
 - **Nothing to preserve.** A selection that leaves no file to preserve is refused.
+
 - **Unreadable input.** A file that cannot be read, or a directory that cannot be
   listed, fails the import, and the error names it. The collector can exclude it and
   import again. Unreadable input is never silently skipped.
+
 - **Check before acceptance.** CopyOfA computes each file's SHA-256 while reading the
   source, then re-reads the stored copy and compares. A mismatch fails the import. So
   does a source file whose size or modification time changes while it is being
   copied.
+
 - **Staging.** Files are written to a staging directory beside the destination, on the
   same volume, and renamed to the destination only after every check passes.
   Ctrl-C removes the staging directory. A staging directory left behind by a crash
   makes the next import to the same destination refuse, naming the leftover; CopyOfA
   never deletes it on its own.
+
 - **Refusals come first.** Every refusal above that does not depend on reading file
   contents happens before anything is copied.
+
 - **Sources are read-only.** Import never modifies, moves, or deletes source files.
+
 - **Import Record.** `copyofa/import-record.json`, versioned, records: the CopyOfA
   version; the import time in UTC; each source as given and as resolved; the note and
   external references exactly as supplied, omitted when not supplied; and the
   exclusions with their reasons. It records no acquisition time; import time never
   stands in for it.
+
 - **Progress.** Import reports each file as it is preserved on stderr.
 
 ### Verify
@@ -195,34 +205,42 @@ Each criterion is verified by an automated test unless stated otherwise.
   `uvx --from bagit bagit.py`) reports the bag valid. The manifest writes `%` as `%25`,
   as RFC 8493 section 2.1.3 requires; bagit-python does not decode it
   ([bagit-python#157](https://github.com/LibraryOfCongress/bagit-python/issues/157)).
+
 - **AC2 — Import Record.** The record holds the fields in Requirements. A note and
   references appear exactly as supplied; without them, those fields are absent rather
   than empty or invented.
+
 - **AC3 — Selection accounted for.** Every regular file under the selected sources is
   listed in `manifest-sha256.txt`, listed as an exclusion with its reason, or under a
   directory listed as one. Every pattern match, operating system metadata file,
   symbolic link, special file, and empty directory is listed as an exclusion.
   `Payload-Oxum` matches the preserved files.
+
 - **AC4 — Unreadable input.** With a source file made unreadable, or a source
   subdirectory that cannot be listed, import exits 1, names it, and creates no
   destination. Excluding it makes the import succeed.
+
 - **AC5 — Stored copies checked.** When a stored copy is corrupted after writing (a
   test fault injection), or a source file grows during its copy, import exits 1 and
   creates no destination.
+
 - **AC6 — Safe import.** Each of these refusals exits 1 before anything is copied: an
   existing destination, a missing destination parent, a destination inside a source,
   a source that does not exist, sources sharing a base name, nested or repeated
   sources, a selection with nothing to preserve, and a leftover staging directory,
   which the error names. Source files keep their content and modification times.
   Ctrl-C leaves no staging directory and no destination and exits 130.
+
 - **AC7 — Intact after relocation.** After the Evidence Set is moved to a different
   parent directory and a `.DS_Store` is added under `data/`, `copyofa verify` reports
   every item matching, reports no unexpected file, and exits 0.
+
 - **AC8 — Problems reported.** With one payload file modified, one deleted, one made
   unreadable, one replaced by a directory, and one extra file added under `data/`,
   verify reports changed, missing, unavailable, unavailable, and unexpected
   respectively, reports every other file matching, and exits 1. An unlisted file added
   in `copyofa/recovery/` changes nothing.
+
 - **AC9 — Damaged records.** Verify reports the record failure, reports no item
   matching, and exits 1 in each case:
   - `manifest-sha256.txt` edited: its entries are reported not checked.
@@ -236,11 +254,14 @@ Each criterion is verified by an automated test unless stated otherwise.
 
   With only `copyofa/import-record.json` edited, verify reports that record failure,
   still checks the payload, and exits 1.
+
 - **AC10 — Report content.** `verify --json` prints a Report with the content in
   Design decisions, and the Evidence Set's files are unchanged afterward.
+
 - **AC11 — Command conventions.** Both commands follow the output and exit-code rules
   above, including empty stdout when no result is produced. Import reports progress
   per file on stderr. Ctrl-C during verify exits 130 with nothing on stdout.
+
 - **AC12 — Formats documented.** The two format documents exist and match the
   implementation. Following `docs/formats/evidence-set.md`, a reader checks a set
   without CopyOfA with `shasum -a 256 -c manifest-sha256.txt` (verified by hand once).

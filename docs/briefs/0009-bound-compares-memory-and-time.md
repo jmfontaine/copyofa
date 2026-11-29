@@ -235,6 +235,7 @@ Recorded at the v0.11.0 release review.
   every comparison the suite makes on v0.10.0 and on the branch: 240 Reports, all
   measurement values equal. A test now checks that soxr's streaming resampler gives
   one call's result to the bit, on the lowest allowed soxr too.
+
 - **AC6, on the maintainer's Mac, run by an agent** and recorded on #196, on AC power,
   each pair back to back with v0.10.0. Every pair gave v0.10.0's Report exactly, text
   results included:
@@ -252,6 +253,7 @@ Recorded at the v0.11.0 release review.
 
   v0.10.0 finished *Deviations* by swapping, in 24 minutes, so its Same results check
   holds; the two two-disc pairs have no time bound.
+
 - **How it holds the audio:** each track is decoded and checked as before, then
   resampled a block at a time and written as float32 to one unnamed temporary file per
   edition, about 1.4 GB per 65-minute CD on disk, or in memory where the temporary
@@ -262,6 +264,7 @@ Recorded at the v0.11.0 release review.
   removed once NumPy's minimum is 2.3). A first run peaked at 4.05 GB on the 15-track
   edition, because macOS keeps freed large blocks in the footprint; buffers sized once
   for the longest track fixed it.
+
 - **The spike (AC7):** searching each window of A only within 15 s of where its
   neighbors were found cut the coarse search from 142–1,185 s to 2–6 s, and `locate`
   by 2 to 7.5 times on pairs with a chain, but on *Deviations* it missed a 6 s primary
@@ -269,6 +272,7 @@ Recorded at the v0.11.0 release review.
   maintainer chose not to adopt it; Parking Lot
   [#76](https://github.com/jmfontaine/copyofa/discussions/76) holds it for a release
   that compares many pairs.
+
 - **Observed during delivery:**
   - The Mac had to be unplugged in the middle of AC6: the agent paused after the
     CD-length pairs and ran the two-disc pairs once the Mac was back on AC power.
@@ -276,6 +280,7 @@ Recorded at the v0.11.0 release review.
     wall time, mostly waiting on other processes. A merge of #196 during it changed
     the editable install it imported; its runs after the merge were discarded and
     repeated on a copy of v0.10.0's source.
+
 - **Left as they are:** time still grows with the product of the editions' lengths,
   the coarse search taking most of it; once it is localized, the speed estimate
   (28–116 s) and refinement take most of what remains. AC1's harness last ran before

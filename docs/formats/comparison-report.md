@@ -77,6 +77,7 @@ copyofa compare <input-a> <input-b> --json --omit-locations > htf.json
    given without a track number, but the other input is not a set root given without
    one. Give two set roots without track numbers to compare editions, or a track
    number with each set root to compare tracks.`
+
 2. **Integrity first.** Each input is checked as `inspect` checks a file (see
    [Inspection Report format](inspection-report.md#how-inspect-works)): the Integrity
    Baseline must be usable, `manifest-sha256.txt` must list the file, and the file must
@@ -87,9 +88,11 @@ copyofa compare <input-a> <input-b> --json --omit-locations > htf.json
    Record must be usable and list the track, and the disc image must be the accepted
    bytes; the image is then decoded over the track's range. When either input is not
    `interpreted`, nothing is measured.
+
 3. **Common rate.** When the sample rates differ, the track at the higher rate is
    resampled to the lower one with libsoxr at its `VHQ` quality. Measurements cover
    only the band of that common rate.
+
 4. **Locating portions.** Each track is mixed down to mono, the mean of its channels. A
    portion is a range of A that appears in B along one line: frame *n* of A lines up
    with frame *n* + offset + ratio·(*n* − start) of B, where start is the portion's
@@ -209,6 +212,7 @@ copyofa compare <input-a> <input-b> --json --omit-locations > htf.json
      its range of A. For that comparison, residuals below −60 dB and undefined ones
      count as −60 dB, so exact repeats tie and are all primary. Compare reports every
      portion, primaries first, then alternates, each in order of A.
+
 5. **Measurements.** A portion's range of B starts at the frame nearest its line at its
    first frame of A, a half rounding up, and ends likewise; at a ratio other than 0,
    the two ranges differ in length. Compare measures each portion over its range of
@@ -217,6 +221,7 @@ copyofa compare <input-a> <input-b> --json --omit-locations > htf.json
    window. At a ratio of 0, B is its range; at any other ratio, B is stretched along
    the portion's line by the interpolator above, one value per frame of A, the
    downmix and each channel alike.
+
 6. **Unmatched audio.** The ranges of A and of B that no primary portion covers are
    reported, each with whether it is digitally silent and, when it is not, its level.
    Alternates do not shrink them. Compare measures both on the samples at the common
@@ -529,16 +534,20 @@ Each entry of `portions` holds:
 
 - `rank`: `primary`, or `alternate` when better-matching portions cover 90 % or more of
   its range of A, as described above.
+
 - `a` and `b`: the portion's range in each track, as its `start_frame` and its length
   in `frames`; at a ratio other than 0, the two lengths differ.
+
 - `offset`: `frames` and `seconds`, where B is at the portion's first frame of A. A
   positive offset means the range of B starts that many frames later than the range
   of A. `frames` is an integer at a ratio of 0, and otherwise a number to 0.01 frame.
+
 - `speed_ratio_ppm`: the portion's speed ratio, B's frames per frame of A minus one, in
   parts per million, to 0.01 ppm; `0` when B is at the same speed. Frame *n* of A
   lines up with frame *n* + `offset.frames` + `speed_ratio_ppm`·10⁻⁶·(*n* −
   `a.start_frame`) of B. A positive ratio means B holds more frames for the same
   audio: it plays slower, and lower, than A at the same rate.
+
 - `ratio_fit`: how the portion's ratio was set, as **Stretched refinement** above
   describes:
   - `same_speed`: the ratio is 0, however it came to be 0, and only then;
@@ -553,13 +562,17 @@ Each entry of `portions` holds:
     least 0.3 to refit, as a portion shorter than about 15 s does.
 
   A merged portion takes the value of the portion whose line it takes.
+
 - `block_gain_residual_db`: the residual after the per-block gains, on the downmix,
   10·log10(Σ*ₖ*Σ(*a* − *gₖ*·*b*)² / Σ*a*²) dB over the blocks *k* of 2048 frames
   counted from the start of the portion. It differs from the residual of `downmix`,
   which uses one gain for the whole portion.
+
 - `downmix`: the values below, measured on the mono downmixes.
+
 - `channels`: the values below for each channel, in order, pairing the channels by
   position; present only when both tracks have the same channel count.
+
 - `absent`: for each of `block_gain_residual_db` and `channels` that is absent, why.
 
 `downmix` and each entry of `channels` hold, over the portion, with *a* and *b* the

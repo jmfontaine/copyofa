@@ -27,6 +27,7 @@ Album/
   `copyofa import` goes under `data/` by its base name, as `cp -R` would place it: a
   directory `~/Downloads/Album` becomes `data/Album/…`, a file `notes.txt` becomes
   `data/notes.txt`. File contents are stored byte for byte.
+
 - `bagit.txt` is the bag declaration, always the same two lines:
 
   ```text
@@ -39,13 +40,16 @@ Album/
   - `Payload-Oxum`: the payload's total size in bytes and its number of files,
     separated by a dot, such as `1048576.12`.
   - `Bag-Software-Agent`: `copyofa` and the version that created the set.
+
 - `manifest-sha256.txt` is the Integrity Inventory: one line per payload file, with its
   SHA-256 digest in lowercase hexadecimal, two spaces, and its path from the bag root,
   such as `data/Album/01.flac`. Each line ends with a line feed.
+
 - `tagmanifest-sha256.txt` has the same format and lists every other file CopyOfA
   writes: `bagit.txt`, `bag-info.txt`, `manifest-sha256.txt`, and
   `copyofa/import-record.json`, or `copyofa/acquisition-record.json` in an acquired
   set. With `manifest-sha256.txt`, it forms the Integrity Baseline.
+
 - `copyofa/` is CopyOfA's tag directory. It holds the Import Record, or the Acquisition
   Record. `copyofa/recovery/` is reserved for recovery information, such as PAR2 files,
   that a later version may add; neither import nor acquire creates it.

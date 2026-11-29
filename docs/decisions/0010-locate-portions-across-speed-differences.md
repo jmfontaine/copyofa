@@ -36,6 +36,7 @@ release:
   tracks 1 and 2, 9.8 in 5 and 6, 11.2 in 12 to 14, and the offset jumps between
   tracks, by more than 32 frames at 11 of 13 boundaries. ADR 0009 counted five drifting
   tracks; two more, 5 and 12, drift too but hold audio that differs.
+
 - **Coverage of the CD by the download:**
 
   | Method | Five drifting tracks that match | Whole edition | Primary portions |
@@ -48,6 +49,7 @@ release:
   The rest is audio that differs between the two masters: on its own line, a drifting
   track still holds blocks the block test refutes, scattered, which ADR 0006 does not
   bridge.
+
 - **Larger speed differences:** one CD track stretched by soxr. ADR 0006 gave 24 short
   portions at 10 ppm and almost nothing from 100 ppm. A ratio fitted per portion found
   ±10, ±100 and +150 ppm whole, one portion over 99.8 % of the track at the ratio set,
@@ -55,11 +57,13 @@ release:
   With a first estimate of the speed, it found every ratio tried, to the ppm: ±1,000
   ppm, ±1 % and ±41,667 ppm (the 4.2 % of PAL video), each one portion over 99.8 %. An
   offset free to move one frame per block was erratic from 100 ppm.
+
 - **Nothing changed where speeds agree:** the other pressings, the 15-track edition and
   the disc read with errors gave, at a ratio of 0, ADR 0006's primary portions exactly.
   Alternates, on repeated sections, differed by one or two per comparison, some at
   fitted ratios of −3 to +3 ppm. The unrelated release gave no portion against the CD,
   nor did eight unrelated pairs of tracks.
+
 - **Cost:** for two editions of about 65 min, the estimate took 41 s, the search as
   before, and the stretched refinement 113 s; 323 s in all, against 212 s without
   either, at a peak of 7.1 GB against 4.1 GB, in the spike's harness, which holds the
