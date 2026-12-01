@@ -93,6 +93,7 @@ Version 6 with:
   frame of A to 0.01 frame, an integer when the ratio is 0, and its speed ratio in
   ppm to 0.01, 0 when the speeds agree; its range of B may differ in length from its
   range of A;
+
 - each portion says how its ratio was set, and each segment of an edition comparison
   says it from its portion:
   - the same speed: its ratio is 0, however it came to be 0;
@@ -104,8 +105,10 @@ Version 6 with:
     to refit gets it;
 
   a merged portion says what the portion whose line it takes says;
+
 - `method.alignment` `speed_tolerant_portions`, and ADR 0010's parameters added to
   `method.parameters`;
+
 - `limitations`: version 6's, with both of its speed sentences, the track
   comparison's "Speed, pitch and drift differences give no portion" and the edition
   comparison's on short portions and partial coverage, replaced by ADR 0010's: speed

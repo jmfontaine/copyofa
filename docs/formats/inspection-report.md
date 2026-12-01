@@ -30,12 +30,14 @@ version.
    [Verification Report format](verification-report.md#how-verify-checks-a-set)). When
    it is unusable, no file is decoded: each entry of `manifest-sha256.txt`, when it
    can still be parsed, is reported `not_inspected`.
+
 2. **Only accepted bytes.** Each file the manifest lists is read completely, in the
    manifest's order, and its SHA-256 compared with the manifest's before it is decoded;
    the disc image of an acquired set is read first (see below). Inspect follows no
    symbolic link inside the set and never blocks on a special file. A file whose size
    or modification time changes between that check and the end of its decoding is
    reported `not_inspected`.
+
 3. **Interpretation.** For content that starts as FLAC, after any ID3v2 tag, inspect
    reads the STREAMINFO block first. It then decodes, with libsndfile:
    - FLAC at 8, 16 or 24 bits whose STREAMINFO gives a length;

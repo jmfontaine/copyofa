@@ -61,8 +61,10 @@ about 800 MB and the track files alone 288 MB.
    Record names the drive, the redumper build and the offsets, so what was used stays
    visible. redumper is an external program, not a Python dependency, and only acquire
    needs it.
+
 2. **Plain audio CDs only.** A disc with more than one session, or with a track that is
    not audio, is refused, and nothing is preserved.
+
 3. **Preserve everything meaningful, once.** The Preserved Evidence is every file
    redumper writes except the track `.bin` files, which the rest reproduces byte for
    byte. The image is stored as FLAC, the state and the subchannel as xz, and every
@@ -78,12 +80,14 @@ about 800 MB and the track files alone 288 MB.
    compared with the original's. The Acquisition Record gives each original's name,
    size and SHA-256, so `flac -d --force-raw-format --endian=little --sign=signed` and
    `xz -d` restore redumper's files exactly, and `redumper split` can run on them again.
+
 4. **A track is a range of the image.** Acquire finds each track's first frame in the
    image, checks that the range holds exactly the bytes of redumper's track file, and
    records its first frame and length. CopyOfA reads a track by decoding that range of
    the FLAC file. It needs neither redumper nor redumper's layout of the image to
    analyze a preserved disc. The SHA-256 of redumper's track file, which is the
    canonical PCM of ADR 0002, is the hash in the track's Audio Digest.
+
 5. **An Acquisition Record.** `copyofa/acquisition-record.json` records the
    acquisition: when it ran, the drive, the redumper build and command, the offsets,
    the read errors, what the disc says about itself (catalog number, ISRCs, CD-Text),
